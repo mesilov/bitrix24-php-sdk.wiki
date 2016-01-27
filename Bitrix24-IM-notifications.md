@@ -51,3 +51,26 @@
 	$obNotify->addSystem(1, 'Rich notification from application', '', '', $obAttach);
 ```
 ![Send im notification with user from personal account and application](https://b24.io/upload/github-bitrix24-php-sdk-wiki/bitrix24-php-sdk-examp_im_user.png)
+
+### Send im notification with image, delimiter and link from personal account and application ###
+``` php
+	$obAttach = new Bitrix24\Im\Attach\Attach(null, Bitrix24\Im\Attach\iAttach::STATUS_NORMAL);
+	$obAttach->add(
+		new Bitrix24\Im\Attach\Item\Image(
+			"Example logo",
+			"http://dev.1c-bitrix.ru/bitrix/templates/1c-bitrix-new/images/logo.png"
+		)
+	);
+	$obAttach->add(
+		new Bitrix24\Im\Attach\Item\Delimiter()
+	);
+	$obAttach->add(
+		new Bitrix24\Im\Attach\Item\Link(
+			'Ticket #12345: create new API to IM module',
+			'https://api.bitrix24.com/',
+			'ASAP!!!111',
+			'http://opt-99999999.ssl.1c-bitrix-cdn.ru/main/757/757b5b0bb57f198eaa814cd94bc5c659/14.png'
+		)
+	);
+```
+![ Send im notification with image, delimiter and link from personal account and application ](https://b24.io/upload/github-bitrix24-php-sdk-wiki/bitrix24-php-sdk-examp_im_link_image_delimiter.png)
