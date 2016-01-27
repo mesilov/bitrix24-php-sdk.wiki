@@ -36,3 +36,18 @@
 	$obNotify->addSystem(1, 'Rich notification from application', '', '', $obAttach);
 ```
 ![IM notification with attach from personal account and application](https://b24.io/upload/github-bitrix24-php-sdk-wiki/bitrix24-php-sdk-examp_im_1.png)
+### Send im notification with user from personal account and application ###
+``` php
+	$obAttach = new Bitrix24\Im\Attach\Attach(null, Bitrix24\Im\Attach\iAttach::STATUS_NORMAL);
+	$obAttach->add(
+		new Bitrix24\Im\Attach\Item\User(
+			'Shelenkov Evgen documents',
+			'https://cp.bitrix.ru/upload/resize_cache/main/765/58_58_2/shelenkov.png',
+			'https://cp.bitrix.ru/company/personal/user/274/'
+		)
+	);
+	$obNotify = new \Bitrix24\Im\Notify($obB24App);
+	$obNotify->addPersonal(1, 'Rich notification from personal account', '', '', $obAttach);
+	$obNotify->addSystem(1, 'Rich notification from application', '', '', $obAttach);
+```
+![Send im notification with user from personal account and application](https://b24.io/upload/github-bitrix24-php-sdk-wiki/bitrix24-php-sdk-examp_im_user.png)
