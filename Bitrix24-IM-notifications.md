@@ -1,5 +1,5 @@
 ## Example ##
-### Init bitrix24 object ###
+### Init Bitrix24 object ###
 ``` php
 	use Monolog\Logger;
 	use Monolog\Handler\StreamHandler;
